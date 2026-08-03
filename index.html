@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estía Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.25rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
+  th, td { border: 1px solid rgba(128,128,128,.35); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  th { background: rgba(128,128,128,.12); }
+  hr { border: 0; border-top: 1px solid rgba(128,128,128,.3); margin: 2rem 0; }
+  code { font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } }
+</style>
+</head>
+<body>
+<h1>Estía Privacy Policy</h1>
+
+<p><strong>Last updated: 2 August 2026</strong></p>
+
+<p>Estía is a private recipe app for families. This policy describes exactly what it collects, where that goes, and what it never does. Every claim here was checked against the source code rather than written from intent.</p>
+
+<hr>
+
+<h2>What we collect</h2>
+
+<p><strong>Your account.</strong> Your name and email address, from Apple or Google when you sign in. We do not see or store your password.</p>
+
+<p><strong>What you create.</strong> Recipes, ingredients, cooking steps, notes, comments, ratings, and the cookbooks you organise them into.</p>
+
+<p><strong>Photos and voice recordings.</strong> Recipe photos, "I Made This" photos, and voice recordings you make while capturing a recipe.</p>
+
+<p><strong>Health and fitness data, only if you allow it.</strong> If you grant Health access, Estía reads your <strong>body weight</strong> and <strong>active energy burned</strong>, and writes the <strong>calories, protein, carbohydrates and fat</strong> you log back to Apple Health. You can refuse, or revoke it later in the Health app, and the rest of Estía keeps working.</p>
+
+<p><strong>Food and meal logs.</strong> Foods you log, nutrition goals, weight entries, and planned meals.</p>
+
+<p><strong>A device token for notifications</strong>, if you allow notifications, so we can tell you when your family posts something.</p>
+
+<h2>What we never collect</h2>
+
+<ul>
+<li>No advertising identifiers</li>
+<li>No location data</li>
+<li>No browsing or search history - recipe search happens entirely on your device</li>
+<li>No analytics or usage tracking. There is no analytics SDK in this app.</li>
+<li>No crash-reporting service of our own</li>
+</ul>
+
+<h2>Photos you scan stay on your phone</h2>
+
+<p>When you scan a recipe from a photo, a screenshot or your camera, the text is read on your device using Apple's Vision framework. **The image is never uploaded** for recognition, and the reading works with no network connection at all. The photo only leaves your phone if you choose to attach it to a recipe you share with your family.</p>
+
+<h2>Turning text into a recipe happens on your device</h2>
+
+<p>Estía uses Apple's on-device language model to turn a transcript or scanned page into ingredients and steps. <strong>Nothing is sent to an AI service for this.</strong> It runs on your iPhone's own hardware and works offline.</p>
+
+<p>Older iPhones that cannot run the on-device model fall back to the Anthropic (Claude) API, and only if an API key has been configured in Settings. If no key is set, nothing is sent anywhere - the recipe is simply saved with its text for you to fill in by hand.</p>
+
+<h2>Who can see your recipes</h2>
+
+<p><strong>Your family, and nobody else.</strong> Recipes, photos, voice recordings and comments are visible only to members of the family circle they were shared with. This is enforced by the database itself through row-level security, not only by the app, and it is covered by an automated test suite that fails the build if the boundary breaks.</p>
+
+<p>We do not sell your data. We do not share it with advertisers or data brokers. We do not track you across other apps or websites.</p>
+
+<h2>Where your data lives</h2>
+
+<p>Estía uses <strong>Supabase</strong> (PostgreSQL and object storage, hosted in the United States) for accounts, recipes, photos and voice recordings. Data is encrypted in transit and at rest.</p>
+
+<h2>Services we send data to</h2>
+
+<table>
+<tr><th>Service</th><th>What is sent</th><th>Why</th></tr>
+<tr><td>Supabase</td><td>Your account and everything you create</td><td>Storage and family sharing</td></tr>
+<tr><td>Apple Push Notification service</td><td>A device token, and the notification text</td><td>To notify you of family activity</td></tr>
+<tr><td>Open Food Facts</td><td>A food name you searched for</td><td>Nutrition lookup</td></tr>
+<tr><td>USDA FoodData Central</td><td>A food name or ingredient name</td><td>Nutrition lookup</td></tr>
+<tr><td>YouTube</td><td>A video ID you chose to import</td><td>To fetch the transcript</td></tr>
+<tr><td>Instagram</td><td>A Reel address you chose to import</td><td>To fetch the caption</td></tr>
+<tr><td>Recipe websites you import from</td><td>The address of the page you pasted</td><td>To fetch the recipe</td></tr>
+<tr><td>Anthropic (Claude)</td><td>Recipe text, <strong>only</strong> on devices that cannot run the on-device model <strong>and</strong> only if you have set an API key</td><td>To structure a recipe</td></tr>
+</table>
+
+<p>Imports are fetched by your phone directly, in the same way your browser would. We do not run a server that fetches them on your behalf, so those sites see an ordinary request from your device and we never hold a copy of what you browsed.</p>
+
+<p>Nutrition lookups send only the food name. They do not include your identity, your account, or anything about you.</p>
+
+<h2>Choices you have</h2>
+
+<ul>
+<li><strong>Health data:</strong> optional. Refuse or revoke it in the Health app.</li>
+<li><strong>Notifications:</strong> optional. Refuse or revoke them in Settings.</li>
+<li><strong>Microphone and camera:</strong> only used when you start a recording or take a</li>
+</ul>
+<p>  photo.</p>
+<ul>
+<li><strong>Deleting your account:</strong> email us and we will delete your account and</li>
+</ul>
+<p>  everything in it, including photos and voice recordings.</p>
+
+<h2>Children</h2>
+
+<p>Estía is not directed at children under 13 and we do not knowingly collect their data.</p>
+
+<h2>Changes</h2>
+
+<p>If this policy changes materially we will update the date above and notify you in the app.</p>
+
+<h2>Contact</h2>
+
+<p>christopher.prattos24@gmail.com</p>
+
+</body>
+</html>
